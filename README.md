@@ -88,6 +88,9 @@ Consultas e remoções com um id inexistente retornam **404 Not Found**. A cria�
 de um pedido valida se o cliente e o produto existem e se a quantidade é maior
 que zero, retornando **400 Bad Request** quando a regra não é satisfeita.
 
+A classe `config/CorsConfig` libera CORS, o que permite testar a API também a
+partir de clientes que rodam no navegador, como o Postman web.
+
 ## Exemplos de requisição
 
 Criar cliente:
