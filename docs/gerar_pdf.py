@@ -238,13 +238,13 @@ sub("3.1 Tecnologias utilizadas")
 tabela(
     ["Item", "Tecnologia"],
     [
-        ("Linguagem", "Java 21"),
+        ("Linguagem", "Java 17 ou superior"),
         ("Framework", "Spring Boot 3.4.1"),
         ("Camada web", "Spring Web, seguindo o padrão MVC do Spring"),
         ("Persistência", "Spring Data JPA com Hibernate"),
         ("Banco de dados", "H2, banco relacional em arquivo"),
         ("Formato de dados", "JSON"),
-        ("Build", "Maven"),
+        ("Build", "Maven, com Maven Wrapper incluído no projeto"),
         ("Testes de API", "Postman"),
     ],
     [0.3, 0.7],
@@ -280,8 +280,8 @@ codigo(
     "spring.datasource.driver-class-name=org.h2.Driver\n"
     "spring.datasource.username=sa\n"
     "spring.datasource.password=\n"
-    "spring.jpa.database-platform=org.hibernate.dialect.H2Dialect\n"
     "spring.jpa.hibernate.ddl-auto=update\n"
+    "spring.jpa.open-in-view=false\n"
     "spring.h2.console.enabled=true"
 )
 corpo(
@@ -440,10 +440,17 @@ corpo(
     "dados, a coleção do Postman utilizada nos testes e o diagrama de caso de uso."
 )
 sub("Como executar o projeto")
-codigo("mvn clean package\njava -jar target/baozi-store-1.0.0.jar")
+corpo(
+    "Requisito: JDK 17 ou superior. O Maven não precisa estar instalado, porque "
+    "o projeto inclui o Maven Wrapper. No Windows:"
+)
+codigo("mvnw.cmd spring-boot:run")
+corpo("No Linux ou macOS:")
+codigo("./mvnw spring-boot:run")
 historia.append(Paragraph(
     "A aplicação sobe em http://localhost:8080 e cria automaticamente as "
-    "tabelas no banco H2 na primeira execução.",
+    "tabelas no banco H2 na primeira execução. O projeto também pode ser "
+    "aberto diretamente no IntelliJ IDEA ou no Eclipse como projeto Maven.",
     est_corpo_esq,
 ))
 

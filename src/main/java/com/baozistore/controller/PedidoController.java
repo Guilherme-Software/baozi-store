@@ -38,10 +38,10 @@ public class PedidoController {
     @PostMapping
     public ResponseEntity<?> criar(@RequestBody Pedido pedido) {
         if (pedido.getClienteId() == null || !clienteRepository.existsById(pedido.getClienteId())) {
-            return ResponseEntity.badRequest().body("Cliente nao encontrado para o id informado.");
+            return ResponseEntity.badRequest().body("Cliente não encontrado para o id informado.");
         }
         if (pedido.getProdutoId() == null || !produtoRepository.existsById(pedido.getProdutoId())) {
-            return ResponseEntity.badRequest().body("Produto nao encontrado para o id informado.");
+            return ResponseEntity.badRequest().body("Produto não encontrado para o id informado.");
         }
         if (pedido.getQuantidade() == null || pedido.getQuantidade() <= 0) {
             return ResponseEntity.badRequest().body("A quantidade deve ser maior que zero.");

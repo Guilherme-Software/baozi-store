@@ -10,12 +10,12 @@ Spring.
 
 | Item | Versão |
 |---|---|
-| Java | 21 |
+| Java | 17 ou superior |
 | Spring Boot | 3.4.1 |
 | Spring Web | starter-web |
 | Spring Data JPA | starter-data-jpa |
 | Banco de dados | H2 (arquivo local) |
-| Build | Maven |
+| Build | Maven (Maven Wrapper incluído) |
 | Testes de API | Postman |
 
 ## Estrutura do projeto
@@ -23,16 +23,18 @@ Spring.
 ```
 baozi-store
 ├── pom.xml
+├── mvnw, mvnw.cmd, .mvn/   → Maven Wrapper
 ├── docs
-│   ├── gerar_diagrama.py
 │   ├── diagrama-caso-de-uso.png
-│   └── baozi-store.postman_collection.json
+│   ├── baozi-store.postman_collection.json
+│   └── scripts que geram o diagrama e o PDF de entrega
 └── src/main
     ├── java/com/baozistore
     │   ├── BaoziStoreApplication.java
     │   ├── model          → entidades JPA (Cliente, Produto, Pedido)
     │   ├── repository     → interfaces JpaRepository
-    │   └── controller     → endpoints REST
+    │   ├── controller     → endpoints REST
+    │   └── config         → configuração de CORS
     └── resources
         └── application.properties
 ```
@@ -124,18 +126,31 @@ POST /pedidos
 
 ## Como executar
 
-Pré-requisitos: JDK 21 e Maven instalados.
+Pré-requisito: JDK 17 ou superior. O Maven não precisa estar instalado, porque
+o projeto inclui o Maven Wrapper (`mvnw` / `mvnw.cmd`), que baixa a versão
+certa na primeira execução.
+
+Windows:
 
 ```bash
-mvn clean package
+mvnw.cmd spring-boot:run
+```
+
+Linux ou macOS:
+
+```bash
+./mvnw spring-boot:run
+```
+
+Para gerar o `.jar` e executá-lo:
+
+```bash
+mvnw.cmd clean package
 java -jar target/baozi-store-1.0.0.jar
 ```
 
-Ou, durante o desenvolvimento:
-
-```bash
-mvn spring-boot:run
-```
+O projeto também pode ser aberto diretamente no IntelliJ IDEA ou no Eclipse
+como projeto Maven.
 
 A aplicação sobe em `http://localhost:8080`.
 
@@ -156,8 +171,7 @@ A pasta `docs` contém os scripts que montam o material entregue:
 |---|---|
 | `gerar_diagrama.py` | Desenha o diagrama de caso de uso em UML (`diagrama-caso-de-uso.png`). |
 | `gerar_pdf.py` | Monta o PDF completo da entrega, encaixando os prints salvos em `docs/prints`. |
-| `gerar_documento.py` | Versão em `.docx` do mesmo documento, caso seja preciso editar à mão. |
-| `ajustar_colecao.py` | Preenche o nome do cliente na coleção do Postman. |
+| `capturar-prints.ps1` | Salva automaticamente os prints tirados com Win + Shift + S, com os nomes esperados. |
 
 Para gerar o PDF:
 
