@@ -150,7 +150,7 @@ historia.append(Paragraph("CENTRO UNIVERSITÁRIO INTERNACIONAL UNINTER", est_cap
 historia.append(Paragraph("Desenvolvimento Web Back-End", est_capa_sub))
 historia.append(Spacer(1, 3.5 * cm))
 historia.append(Paragraph("TRABALHO PRÁTICO", est_capa_titulo))
-historia.append(Paragraph("API REST &ndash; Baozi Store", est_capa_titulo2))
+historia.append(Paragraph("API REST da Baozi Store", est_capa_titulo2))
 historia.append(Spacer(1, 3.5 * cm))
 historia.append(Paragraph(f"Aluno: {NOME_ALUNO}", est_capa_sub))
 historia.append(Paragraph(f"RU: {RU}", est_capa_sub))
@@ -205,7 +205,7 @@ if os.path.exists(DIAGRAMA):
 else:
     historia.append(Paragraph("[diagrama-caso-de-uso.png não encontrado]", est_falta))
 historia.append(Paragraph(
-    "Figura 1 &ndash; Diagrama de Caso de Uso da API REST da Baozi Store", est_legenda))
+    "Figura 1: Diagrama de Caso de Uso da API REST da Baozi Store", est_legenda))
 
 # ------------------------------------------------------------------ 3
 historia.append(PageBreak())
@@ -327,16 +327,16 @@ corpo(
 )
 
 prints = [
-    ("01-post-cliente.png", "4.1", "POST /clientes &ndash; cadastro do cliente " + NOME_CLIENTE),
-    ("02-post-produto.png", "4.2", "POST /produtos &ndash; cadastro do produto " + PRODUTO),
-    ("03-post-pedido.png", "4.3", f"POST /pedidos &ndash; pedido de {QUANTIDADE} unidades"),
-    ("04-get-clientes.png", "4.4", "GET /clientes &ndash; listagem geral de clientes"),
-    ("05-get-produtos.png", "4.5", "GET /produtos &ndash; listagem geral de produtos"),
-    ("06-get-pedidos.png", "4.6", "GET /pedidos &ndash; listagem geral de pedidos"),
-    ("07-get-cliente-id.png", "4.7", "GET /clientes/1 &ndash; consulta de cliente por ID"),
-    ("08-get-produto-id.png", "4.8", "GET /produtos/1 &ndash; consulta de produto por ID"),
-    ("09-get-pedido-id.png", "4.9", "GET /pedidos/1 &ndash; consulta de pedido por ID"),
-    ("10-delete-cliente.png", "4.10", "DELETE /clientes/2 &ndash; exclusão de registro"),
+    ("01-post-cliente.png", "4.1", "POST /clientes: cadastro do cliente " + NOME_CLIENTE),
+    ("02-post-produto.png", "4.2", "POST /produtos: cadastro do produto " + PRODUTO),
+    ("03-post-pedido.png", "4.3", f"POST /pedidos: pedido de {QUANTIDADE} unidades"),
+    ("04-get-clientes.png", "4.4", "GET /clientes: listagem geral de clientes"),
+    ("05-get-produtos.png", "4.5", "GET /produtos: listagem geral de produtos"),
+    ("06-get-pedidos.png", "4.6", "GET /pedidos: listagem geral de pedidos"),
+    ("07-get-cliente-id.png", "4.7", "GET /clientes/1: consulta de cliente por ID"),
+    ("08-get-produto-id.png", "4.8", "GET /produtos/1: consulta de produto por ID"),
+    ("09-get-pedido-id.png", "4.9", "GET /pedidos/1: consulta de pedido por ID"),
+    ("10-delete-cliente.png", "4.10", "DELETE /clientes/2: exclusão de registro"),
 ]
 
 faltando = []
