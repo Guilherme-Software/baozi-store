@@ -1,0 +1,16 @@
+Salve aqui os prints do Postman, com estes nomes exatos.
+Depois rode, na pasta docs:  python gerar_pdf.py
+
+  01-post-cliente.png     POST /clientes   (cadastro do Guilherme5251108)
+  02-post-produto.png     POST /produtos   (cadastro do Baozi de Porco)
+  03-post-pedido.png      POST /pedidos    (pedido de 6 unidades)
+  04-get-clientes.png     GET  /clientes   (listagem geral)
+  05-get-produtos.png     GET  /produtos   (listagem geral)
+  06-get-pedidos.png      GET  /pedidos    (listagem geral)
+  07-get-cliente-id.png   GET  /clientes/1 (consulta por ID)
+  08-get-produto-id.png   GET  /produtos/1 (consulta por ID)
+  09-get-pedido-id.png    GET  /pedidos/1  (consulta por ID)
+  10-delete-cliente.png   DELETE /clientes/2 (resposta 204 No Content)
+
+Cada print que ainda nao existir aparece no PDF como uma moldura vermelha
+indicando qual arquivo falta. Pode gerar o PDF quantas vezes quiser.

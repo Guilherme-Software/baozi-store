@@ -14,3 +14,8 @@ data/
 
 .DS_Store
 Thumbs.db
+
+# saida gerada
+docs/*.pdf
+docs/*.docx
+docs/prints/*.png

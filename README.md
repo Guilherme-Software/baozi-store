@@ -144,3 +144,24 @@ usando a URL JDBC `jdbc:h2:file:./data/baozidb`, usuário `sa` e senha em branco
 A coleção pronta está em `docs/baozi-store.postman_collection.json`. No Postman,
 use **Import** e selecione esse arquivo para carregar todas as requisições já
 configuradas.
+
+## Documento de entrega
+
+A pasta `docs` contém os scripts que montam o material entregue:
+
+| Script | O que faz |
+|---|---|
+| `gerar_diagrama.py` | Desenha o diagrama de caso de uso em UML (`diagrama-caso-de-uso.png`). |
+| `gerar_pdf.py` | Monta o PDF completo da entrega, encaixando os prints salvos em `docs/prints`. |
+| `gerar_documento.py` | Versão em `.docx` do mesmo documento, caso seja preciso editar à mão. |
+| `ajustar_colecao.py` | Preenche o nome do cliente na coleção do Postman. |
+
+Para gerar o PDF:
+
+```bash
+cd docs
+python gerar_pdf.py "https://github.com/SEU-USUARIO/baozi-store"
+```
+
+Os prints que ainda não existirem aparecem no PDF como uma moldura vermelha
+indicando qual arquivo falta. Os nomes esperados estão em `docs/prints/LEIA-ME.txt`.
