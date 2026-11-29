@@ -54,7 +54,7 @@ baozi-store
 | id | Long | chave primária, autoincremento |
 | nome | String | nome do produto |
 | preco | BigDecimal | preço unitário |
-| estoque | Boolean | indica se há o produto disponível |
+| estoque | Boolean | indica se o produto está disponível |
 
 ### Pedido
 | Campo | Tipo | Observação |
@@ -99,7 +99,7 @@ Criar cliente:
 ```json
 POST /clientes
 {
-  "nome": "Nome do cliente",
+  "nome": "Guilherme5251108",
   "clienteDesde": "2026-11-29"
 }
 ```
@@ -130,10 +130,10 @@ Pré-requisito: JDK 17 ou superior. O Maven não precisa estar instalado, porque
 o projeto inclui o Maven Wrapper (`mvnw` / `mvnw.cmd`), que baixa a versão
 certa na primeira execução.
 
-Windows:
+Windows (PowerShell ou Prompt de Comando), na pasta do projeto:
 
-```bash
-mvnw.cmd spring-boot:run
+```powershell
+.\mvnw.cmd spring-boot:run
 ```
 
 Linux ou macOS:
@@ -142,10 +142,10 @@ Linux ou macOS:
 ./mvnw spring-boot:run
 ```
 
-Para gerar o `.jar` e executá-lo:
+Para gerar o `.jar` e executá-lo (no Linux ou macOS, troque `.\mvnw.cmd` por `./mvnw`):
 
-```bash
-mvnw.cmd clean package
+```powershell
+.\mvnw.cmd clean package
 java -jar target/baozi-store-1.0.0.jar
 ```
 
@@ -177,7 +177,7 @@ Para gerar o PDF:
 
 ```bash
 cd docs
-python gerar_pdf.py "https://github.com/SEU-USUARIO/baozi-store"
+python gerar_pdf.py
 ```
 
 Os prints que ainda não existirem aparecem no PDF como uma moldura vermelha

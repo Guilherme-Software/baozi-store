@@ -442,9 +442,10 @@ corpo(
 sub("Como executar o projeto")
 corpo(
     "Requisito: JDK 17 ou superior. O Maven não precisa estar instalado, porque "
-    "o projeto inclui o Maven Wrapper. No Windows:"
+    "o projeto inclui o Maven Wrapper. Na pasta do projeto, no Windows (PowerShell "
+    "ou Prompt de Comando):"
 )
-codigo("mvnw.cmd spring-boot:run")
+codigo(r".\mvnw.cmd spring-boot:run")
 corpo("No Linux ou macOS:")
 codigo("./mvnw spring-boot:run")
 historia.append(Paragraph(
