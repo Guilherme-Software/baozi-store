@@ -272,8 +272,8 @@ corpo(
     "O enunciado permite MySQL, MariaDB ou H2. Foi utilizado o H2, um banco de "
     "dados relacional que roda embutido na aplicação, em modo arquivo: os dados "
     "ficam gravados em <b>./data/baozidb</b> e são mantidos entre uma execução e "
-    "outra. A configuração está no arquivo "
-    "<b>src/main/resources/application.properties</b>:"
+    "outra. As principais linhas da configuração, no arquivo "
+    "<b>src/main/resources/application.properties</b>, são:"
 )
 codigo(
     "spring.datasource.url=jdbc:h2:file:./data/baozidb;DB_CLOSE_ON_EXIT=FALSE\n"
