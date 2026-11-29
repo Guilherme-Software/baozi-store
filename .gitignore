@@ -19,3 +19,6 @@ Thumbs.db
 docs/*.pdf
 docs/*.docx
 docs/prints/*.png
+
+# modelo da instituicao (nao publicar)
+docs/modelo/

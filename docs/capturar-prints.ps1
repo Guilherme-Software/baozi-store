@@ -9,10 +9,6 @@
 # Se errar um print, apague o arquivo correspondente em docs\prints e rode de novo:
 # as etapas que ja tem arquivo sao puladas.
 
-param(
-    [string]$LinkRepo = "https://github.com/Guilherme-Software/baozi-store"
-)
-
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
@@ -116,7 +112,7 @@ Write-Host ""
 Write-Host "  Todos os prints capturados. Gerando o PDF..." -ForegroundColor Cyan
 Push-Location $PSScriptRoot
 try {
-    python -I gerar_pdf.py $LinkRepo
+    python -I gerar_entrega.py
 } finally {
     Pop-Location
 }

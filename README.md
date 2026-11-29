@@ -170,15 +170,15 @@ A pasta `docs` contém os scripts que montam o material entregue:
 | Script | O que faz |
 |---|---|
 | `gerar_diagrama.py` | Desenha o diagrama de caso de uso em UML (`diagrama-caso-de-uso.png`). |
-| `gerar_pdf.py` | Monta o PDF completo da entrega, encaixando os prints salvos em `docs/prints`. |
+| `gerar_entrega.py` | Preenche o modelo oficial da atividade prática com o conteúdo do trabalho e gera o `.docx` e o PDF. |
 | `capturar-prints.ps1` | Salva automaticamente os prints tirados com Win + Shift + S, com os nomes esperados. |
 
-Para gerar o PDF:
+O modelo da instituição (`ATIVIDADE PRATICA - MODELO.docx`) fica em `docs/modelo/`,
+fora do repositório. A conversão para PDF usa o LibreOffice:
 
 ```bash
 cd docs
-python gerar_pdf.py
+python gerar_entrega.py
 ```
 
-Os prints que ainda não existirem aparecem no PDF como uma moldura vermelha
-indicando qual arquivo falta. Os nomes esperados estão em `docs/prints/LEIA-ME.txt`.
+Os prints são lidos de `docs/prints`, com os nomes listados em `docs/prints/LEIA-ME.txt`.
