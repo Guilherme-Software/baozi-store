@@ -14,7 +14,7 @@ import sys
 from datetime import date
 
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY
+from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
@@ -32,6 +32,7 @@ from reportlab.platypus import (
     TableStyle,
 )
 from reportlab.lib.utils import ImageReader
+from reportlab.platypus.tableofcontents import TableOfContents
 
 # ------------------------------------------------------------------ dados
 NOME_ALUNO = "GUILHERME DOS SANTOS LIMA"
@@ -98,6 +99,17 @@ est_falta = ParagraphStyle(
     "falta", parent=est_centro, fontName="Helvetica-Bold", fontSize=10,
     textColor=VERMELHO, leading=14,
 )
+est_corpo_esq = ParagraphStyle("corpoEsq", parent=est_corpo, alignment=TA_LEFT)
+# Mesmo visual de "secao", mas com outro nome para nao entrar no proprio sumario
+est_sumario = ParagraphStyle("sumarioTitulo", parent=est_secao)
+est_toc0 = ParagraphStyle(
+    "toc0", parent=base["Normal"], fontName="Helvetica-Bold", fontSize=11.5,
+    leading=19, spaceBefore=5,
+)
+est_toc1 = ParagraphStyle(
+    "toc1", parent=base["Normal"], fontName="Helvetica", fontSize=10.5,
+    leading=15, leftIndent=18,
+)
 
 historia = []
 
@@ -119,6 +131,11 @@ def codigo(texto):
 
 
 def tabela(cabecalho, linhas, proporcoes):
+    historia.append(montar_tabela(cabecalho, linhas, proporcoes))
+    historia.append(Spacer(1, 10))
+
+
+def montar_tabela(cabecalho, linhas, proporcoes):
     larguras = [LARGURA_UTIL * p for p in proporcoes]
     dados = [[Paragraph(c, est_celula_neg) for c in cabecalho]]
     for linha in linhas:
@@ -133,8 +150,7 @@ def tabela(cabecalho, linhas, proporcoes):
         ("LEFTPADDING", (0, 0), (-1, -1), 5),
         ("RIGHTPADDING", (0, 0), (-1, -1), 5),
     ]))
-    historia.append(t)
-    historia.append(Spacer(1, 10))
+    return t
 
 
 def imagem_ajustada(caminho, largura_max=LARGURA_UTIL, altura_max=20 * cm):
@@ -158,6 +174,13 @@ historia.append(Spacer(1, 0.6 * cm))
 historia.append(Paragraph("Professora: Luciane Kanashiro, Me.", est_capa_sub))
 historia.append(Spacer(1, 3 * cm))
 historia.append(Paragraph(date.today().strftime("%d/%m/%Y"), est_legenda))
+historia.append(PageBreak())
+
+# ------------------------------------------------------------------ sumario
+historia.append(Paragraph("Sumário", est_sumario))
+sumario = TableOfContents()
+sumario.levelStyles = [est_toc0, est_toc1]
+historia.append(sumario)
 historia.append(PageBreak())
 
 # ------------------------------------------------------------------ 1
@@ -238,46 +261,85 @@ tabela(
         ("com.baozistore.model", "Entidades JPA mapeadas para as tabelas do banco relacional."),
         ("com.baozistore.repository", "Interfaces que estendem JpaRepository e fornecem o acesso a dados."),
         ("com.baozistore.controller", "Controladores REST que recebem as requisições HTTP e devolvem JSON."),
+        ("com.baozistore.config", "Configuração de CORS, que permite testar a API a partir de clientes web como o Postman web."),
     ],
     [0.35, 0.65],
 )
 
-sub("3.3 Entidades criadas e seus campos")
-historia.append(Paragraph("<b>Entidade Cliente</b>", est_corpo))
+historia.append(PageBreak())
+sub("3.3 Banco de dados")
+corpo(
+    "O enunciado permite MySQL, MariaDB ou H2. Foi utilizado o H2, um banco de "
+    "dados relacional que roda embutido na aplicação, em modo arquivo: os dados "
+    "ficam gravados em <b>./data/baozidb</b> e são mantidos entre uma execução e "
+    "outra. A configuração está no arquivo "
+    "<b>src/main/resources/application.properties</b>:"
+)
+codigo(
+    "spring.datasource.url=jdbc:h2:file:./data/baozidb;DB_CLOSE_ON_EXIT=FALSE\n"
+    "spring.datasource.driver-class-name=org.h2.Driver\n"
+    "spring.datasource.username=sa\n"
+    "spring.datasource.password=\n"
+    "spring.jpa.database-platform=org.hibernate.dialect.H2Dialect\n"
+    "spring.jpa.hibernate.ddl-auto=update\n"
+    "spring.h2.console.enabled=true"
+)
+corpo(
+    "Com <b>ddl-auto=update</b>, o Hibernate cria e atualiza as tabelas "
+    "automaticamente a partir das entidades JPA. As tabelas geradas no banco são:"
+)
 tabela(
-    ["Campo", "Tipo Java", "Descrição"],
+    ["Tabela", "Colunas e tipos SQL"],
     [
+        ("cliente", "id bigint (chave primária), nome varchar(255), cliente_desde date"),
+        ("produto", "id bigint (chave primária), nome varchar(255), preco numeric(38,2), estoque boolean"),
+        ("pedido", "id bigint (chave primária), cliente_id bigint, produto_id bigint, quantidade integer"),
+    ],
+    [0.2, 0.8],
+)
+historia.append(Paragraph(
+    "O banco também pode ser consultado pelo console web do H2, em "
+    "http://localhost:8080/h2-console, com a URL JDBC acima, o usuário sa e a "
+    "senha em branco.",
+    est_corpo_esq,
+))
+
+sub("3.4 Entidades criadas e seus campos")
+corpo(
+    "As três entidades seguem o DER do enunciado. Um cliente <b>faz</b> zero ou "
+    "mais pedidos, e um produto é <b>vendido em</b> zero ou mais pedidos "
+    "(relacionamentos 1:N). O pedido guarda essas referências nos campos "
+    "clienteId e produtoId, e a API só registra um pedido quando o cliente e o "
+    "produto informados existem."
+)
+entidades = [
+    ("Entidade Cliente", [
         ("id", "Long", "Chave primária, gerada automaticamente."),
         ("nome", "String", "Nome do cliente."),
         ("clienteDesde", "LocalDate", "Data de cadastro, no formato yyyy-MM-dd."),
-    ],
-    [0.22, 0.2, 0.58],
-)
-historia.append(Paragraph("<b>Entidade Produto</b>", est_corpo))
-tabela(
-    ["Campo", "Tipo Java", "Descrição"],
-    [
+    ]),
+    ("Entidade Produto", [
         ("id", "Long", "Chave primária, gerada automaticamente."),
         ("nome", "String", "Nome do produto."),
         ("preco", "BigDecimal", "Preço unitário do produto."),
         ("estoque", "Boolean", "Indica se o produto está disponível."),
-    ],
-    [0.22, 0.2, 0.58],
-)
-historia.append(Paragraph("<b>Entidade Pedido</b>", est_corpo))
-tabela(
-    ["Campo", "Tipo Java", "Descrição"],
-    [
+    ]),
+    ("Entidade Pedido", [
         ("id", "Long", "Chave primária, gerada automaticamente."),
         ("clienteId", "Long", "Identificador do cliente que realizou a compra."),
         ("produtoId", "Long", "Identificador do produto comprado."),
         ("quantidade", "Integer", "Quantidade de unidades compradas."),
-    ],
-    [0.22, 0.2, 0.58],
-)
+    ]),
+]
+for titulo_entidade, campos in entidades:
+    historia.append(KeepTogether([
+        Paragraph(f"<b>{titulo_entidade}</b>", est_corpo),
+        montar_tabela(["Campo", "Tipo Java", "Descrição"], campos, [0.22, 0.2, 0.58]),
+        Spacer(1, 10),
+    ]))
 
 historia.append(PageBreak())
-sub("3.4 Endpoints implementados")
+sub("3.5 Endpoints implementados")
 corpo("URL base da aplicação: <b>http://localhost:8080</b>")
 tabela(
     ["Método", "Rota", "Descrição", "Retorno"],
@@ -308,7 +370,7 @@ corpo(
 )
 
 historia.append(KeepTogether([
-    Paragraph("3.5 Exemplos de corpo das requisições", est_sub),
+    Paragraph("3.6 Exemplos de corpo das requisições", est_sub),
     Paragraph("<b>POST /clientes</b>", est_corpo),
     Preformatted('{\n  "nome": "' + NOME_CLIENTE + '",\n  "clienteDesde": "2026-11-29"\n}', est_codigo),
     Paragraph("<b>POST /produtos</b>", est_corpo),
@@ -325,6 +387,11 @@ corpo(
     f"exibidos são os mesmos descritos na situação fictícia, com o cliente "
     f"{NOME_CLIENTE} e o produto {PRODUTO}."
 )
+corpo(
+    "Para os prints de exclusão (DELETE), foram criados registros temporários de "
+    "id 2, removidos em seguida. Assim, os dados da situação fictícia permanecem "
+    "intactos no banco."
+)
 
 prints = [
     ("01-post-cliente.png", "4.1", "POST /clientes: cadastro do cliente " + NOME_CLIENTE),
@@ -336,7 +403,9 @@ prints = [
     ("07-get-cliente-id.png", "4.7", "GET /clientes/1: consulta de cliente por ID"),
     ("08-get-produto-id.png", "4.8", "GET /produtos/1: consulta de produto por ID"),
     ("09-get-pedido-id.png", "4.9", "GET /pedidos/1: consulta de pedido por ID"),
-    ("10-delete-cliente.png", "4.10", "DELETE /clientes/2: exclusão de registro"),
+    ("10-delete-cliente.png", "4.10", "DELETE /clientes/2: exclusão de um cliente temporário"),
+    ("11-delete-produto.png", "4.11", "DELETE /produtos/2: exclusão de um produto temporário"),
+    ("12-delete-pedido.png", "4.12", "DELETE /pedidos/2: exclusão de um pedido temporário"),
 ]
 
 faltando = []
@@ -367,16 +436,16 @@ historia.append(Paragraph(
     f'<b><font color="#1F4E79">{LINK_REPO}</font></b>', est_corpo))
 corpo(
     "O repositório contém o projeto Maven completo, com os pacotes model, "
-    "repository e controller, o arquivo de configuração do banco de dados, a "
-    "coleção do Postman utilizada nos testes e o diagrama de caso de uso."
+    "repository, controller e config, o arquivo de configuração do banco de "
+    "dados, a coleção do Postman utilizada nos testes e o diagrama de caso de uso."
 )
 sub("Como executar o projeto")
 codigo("mvn clean package\njava -jar target/baozi-store-1.0.0.jar")
-corpo(
+historia.append(Paragraph(
     "A aplicação sobe em http://localhost:8080 e cria automaticamente as "
-    "tabelas no banco H2 na primeira execução. O console do banco fica "
-    "disponível em http://localhost:8080/h2-console."
-)
+    "tabelas no banco H2 na primeira execução.",
+    est_corpo_esq,
+))
 
 
 # ------------------------------------------------------------------ rodape
@@ -392,14 +461,27 @@ def rodape(canvas, doc):
     canvas.restoreState()
 
 
-doc = BaseDocTemplate(
+class DocumentoEntrega(BaseDocTemplate):
+    """Registra as secoes e subsecoes numeradas no sumario."""
+
+    def afterFlowable(self, flowable):
+        if not isinstance(flowable, Paragraph):
+            return
+        texto = flowable.getPlainText()
+        if flowable.style.name == "secao":
+            self.notify("TOCEntry", (0, texto, self.page))
+        elif flowable.style.name == "sub" and texto[:1].isdigit():
+            self.notify("TOCEntry", (1, texto, self.page))
+
+
+doc = DocumentoEntrega(
     SAIDA, pagesize=A4,
     leftMargin=3 * cm, rightMargin=2 * cm, topMargin=2.5 * cm, bottomMargin=2.5 * cm,
     title="Trabalho - API REST Baozi Store", author=NOME_ALUNO,
 )
 quadro = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="corpo")
 doc.addPageTemplates([PageTemplate(id="padrao", frames=[quadro], onPage=rodape)])
-doc.build(historia)
+doc.multiBuild(historia)
 
 print("PDF gerado em:", SAIDA)
 if faltando:

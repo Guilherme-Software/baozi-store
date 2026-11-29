@@ -45,7 +45,13 @@ $etapas = @(
        Ver = "200 OK, pedido de id 1" },
     @{ Arq = "10-delete-cliente.png"; Req = "1. Cliente  >  DELETE - Excluir cliente";
        Ver = "204 No Content";
-       Antes = "ANTES, rode SEM print: 1. Cliente > POST - Criar segundo cliente (para o DELETE)" }
+       Antes = "ANTES, rode SEM print: 1. Cliente > POST - Criar segundo cliente (para o DELETE)" },
+    @{ Arq = "11-delete-produto.png"; Req = "2. Produto  >  DELETE - Excluir produto";
+       Ver = "204 No Content";
+       Antes = "ANTES, rode SEM print: 2. Produto > POST - Criar segundo produto (para o DELETE)" },
+    @{ Arq = "12-delete-pedido.png";  Req = "3. Pedido   >  DELETE - Excluir pedido";
+       Ver = "204 No Content";
+       Antes = "ANTES, rode SEM print: 3. Pedido > POST - Criar segundo pedido (para o DELETE)" }
 )
 
 function Escrever-Cabecalho {

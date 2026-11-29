@@ -11,6 +11,11 @@ Depois rode, na pasta docs:  python gerar_pdf.py
   08-get-produto-id.png   GET  /produtos/1 (consulta por ID)
   09-get-pedido-id.png    GET  /pedidos/1  (consulta por ID)
   10-delete-cliente.png   DELETE /clientes/2 (resposta 204 No Content)
+  11-delete-produto.png   DELETE /produtos/2 (resposta 204 No Content)
+  12-delete-pedido.png    DELETE /pedidos/2  (resposta 204 No Content)
+
+Antes de cada DELETE, rode SEM print o "POST - Criar segundo ..." da mesma
+pasta, que cria o registro temporario de id 2 que sera excluido.
 
 Cada print que ainda nao existir aparece no PDF como uma moldura vermelha
 indicando qual arquivo falta. Pode gerar o PDF quantas vezes quiser.
